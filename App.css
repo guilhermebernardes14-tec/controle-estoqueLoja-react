@@ -1,0 +1,311 @@
+
+/* ====== Tema e Variáveis (fácil de ajustar) ====== */
+:root{
+  --accent:#00aaff;
+  --accent-2:#67e0ff;
+  --text:#eaeef3;
+  --muted:#a7b3c7;
+  --border:#4b5563;
+  --row:#22252b;
+  --row-alt:#1b1f25;
+  --row-hover:rgba(0,170,255,.08);
+  --chip-ok:#2bd184;
+  --chip-warn:#ffb020;
+  --chip-bad:#ff5a5f;
+}
+
+/* ====== Container padrão (compatível com #root que você já usa) ====== */
+#root{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem;
+}
+
+/* ====== Título ====== */
+h1{
+  color:var(--accent);
+  font-size: clamp(2rem, 2.6vw, 2.8rem);
+  text-align:center;
+  margin-bottom: 1.25rem;
+  letter-spacing:.3px;
+  text-shadow: 0 0 14px rgba(0,170,255,.25);
+}
+
+/* ====== Moldura opcional da tabela (adicione <div class="table-wrap"> ao redor da <table>) ====== */
+.table-wrap{
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* ====== Tabela ====== */
+table{
+  width:100%;
+  border-collapse: collapse;
+  margin-top:1rem;
+  min-width:760px; /* evita quebrar colunas em telas menores */
+  color:var(--text);
+}
+
+thead th, thead td{
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, #2a2f38, #23272f);
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: .7px;
+}
+
+th, td{
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  padding: 12px 16px;
+  text-align: left;
+}
+
+tbody tr:nth-child(odd){ background: var(--row-alt); }
+tbody tr:nth-child(even){ background: var(--row); }
+
+tbody tr:hover{ background: var(--row-hover); }
+
+th:first-child, td:first-child{ width:72px; text-align:center; }
+
+
+/* ====== Célula Editável de Estoque ====== */
+.stock-cell{
+  cursor:pointer;
+  position:relative;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.stock-cell:hover{ background: var(--row-hover); }
+.stock-cell:focus-within{ outline: none; box-shadow: inset 0 0 0 2px rgba(0,170,255,.35); }
+
+.stock-cell input{
+  width: 80px;
+  background-color: #0f1626;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: center;
+  border-radius: 10px;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.stock-cell input:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,170,255,.25);
+}
+
+/* ====== Indicadores (badges) para níveis de estoque – uso opcional ====== */
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:3px 10px; border-radius:999px;
+  font-weight:700; font-size:12px; letter-spacing:.3px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04);
+}
+.badge::before{content:""; width:8px; height:8px; border-radius:999px; box-shadow:0 0 8px currentColor;}
+.badge.low{ color:#ffd6d8; border-color: rgba(255,90,95,.35); background: rgba(255,90,95,.08); }
+.badge.low::before{ background: var(--chip-bad); }
+.badge.ok{ color:#ffe9c7; border-color: rgba(255,176,32,.35); background: rgba(255,176,32,.08); }
+.badge.ok::before{ background: var(--chip-warn); }
+.badge.high{ color:#d9ffe9; border-color: rgba(43,209,132,.35); background: rgba(43,209,132,.08); }
+.badge.high::before{ background: var(--chip-ok); }
+
+/* ====== Barra de quantidade embutida (opcional, sem mudar HTML do input) ======
+   Uso: na célula da quantidade, envolva o número com <span class="qtd" style="--qtd:25; --max:50"><span class="value">25</span></span> */
+.qtd{ position:relative; display:inline-block; min-width:56px; text-align:right; font-variant-numeric: tabular-nums; --max:50; }
+.qtd::before{
+  content:""; position:absolute; left:0; right:0; top:50%; height:8px;
+  transform: translateY(-50%); background: rgba(255,255,255,.06); border-radius:999px;
+}
+.qtd::after{
+  content:""; position:absolute; left:0; top:50%; height:8px;
+  width: calc( (var(--qtd,0) / var(--max)) * 100% );
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius:999px; opacity:.35;
+}
+.qtd > .value{ position:relative; z-index:1; padding-left:8px; }
+
+/* ====== Formulário de novo item ====== */
+.add-item-form{
+  margin: 1.5rem 0 1rem;
+  padding: 1rem;
+  background-color: #20242c;
+  border:1px solid var(--border);
+  border-radius: 12px;
+  display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+}
+.add-item-form h3{
+  color:var(--text);
+  margin:0 .75rem 0 0;
+  font-size:1rem;
+}
+.add-item-form input{
+  background-color:#0f1626;
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:10px 12px;
+  border-radius:10px;
+  outline:none;
+}
+.add-item-form input:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,170,255,.25);
+}
+.add-item-form button{
+  background: linear-gradient(180deg, var(--accent), #0088cc);
+  color:white; border:none; padding:10px 16px;
+  border-radius: 999px;
+  cursor:pointer; font-weight:700;
+  transition: transform .04s ease, filter .15s ease;
+}
+.add-item-form button:hover{ filter: brightness(1.05); }
+.add-item-form button:active{ transform: translateY(1px); }
+
+/* ====== Densidade compacta (adicione .dense em um contêiner pai para reduzir padding) ====== */
+.dense th, .dense td{ padding: 8px 10px; }
+
+/* ====== Acessibilidade ====== */
+:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ====== Responsivo ====== */
+@media (max-width: 640px){
+  #root{ padding:1rem; }
+  th:first-child, td:first-child{ width:56px; }
+}
+/* === Verticais destacadas (horizontais suaves) === */
+:root{
+  --vline:#3a475f;                 /* cor das verticais (aumente p/ mais contraste) */
+  --hline:rgba(255,255,255,.06);   /* cor das horizontais (bem leve) */
+}
+
+table{ border-collapse: separate; border-spacing: 0; }
+
+th, td{
+  border-right: 2px solid var(--vline);   /* VERTICAIS FORTES */
+  border-bottom: 1px solid var(--hline);  /* horizontais suaves */
+}
+
+tr > th:last-child,
+tr > td:last-child{ border-right: 0; }    /* sem borda na última coluna */
+
+thead th{ border-bottom: 2px solid var(--vline); }  /* linha forte abaixo do cabeçalho */
+tbody tr:last-child td{ border-bottom: 0; }         /* opcional: remove a última horizontal */
+
+/* se usar .table-wrap, dá um acabamento no contorno */
+.table-wrap{ border:1px solid var(--vline); border-radius:14px; overflow:hidden; }
+
+/* Títulos maiores do cabeçalho da tabela */
+thead th{
+  font-size: clamp(14px, 1.4vw, 18px); /* aumenta e torna responsivo */
+  font-weight: 800;                    /* mais peso */
+  letter-spacing: .6px;                /* leve espaçamento */
+  color: #e6f3ff;                      /* mais legível no dark */
+  padding: 16px 18px;                  /* altura confortável */
+  text-shadow: 0 0 6px rgba(0,170,255,.18); /* opcional: leve glow */
+}
+/* Define uma largura fixa para a coluna da imagem */
+.image-col {
+  width: 20px;
+}
+
+/* Estilo para a imagem/avatar do produto */
+.product-avatar {
+  width: 80px; /* Largura máxima da imagem */
+  height: 80px; /* Altura máxima da imagem */
+  object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+  border-radius: 8px; /* Cantos arredondados */
+}
+/* --- ESTILO PARA O BOTÃO DELETAR --- */
+.delete-button {
+  background-color: #dc3545; /* Vermelho para indicar perigo */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 0 auto;
+}
+
+.delete-button:hover {
+  background-color: #c82333; /* Vermelho mais escuro ao passar o mouse */
+}
+/* --- AJUSTE DE LARGURA DAS COLUNAS --- */
+
+/* Define uma largura máxima para a coluna "Nome do Produto" */
+/* O texto irá quebrar para a próxima linha se for muito longo */
+.name-col {
+  width: 10%; /* Você pode ajustar este valor. Tente algo entre 30% e 50% */
+}
+
+/* Define uma largura fixa para a coluna "Quantidade em Estoque" */
+.stock-col-header {
+  width: 1px; /* 'px' é bom para larguras fixas */
+  text-align: center; /* Centraliza o título da coluna */
+}
+
+/* Também vamos centralizar os números e o input de edição */
+.stock-cell, .stock-cell input {
+  text-align: center;
+}
+
+/* --- AJUSTE FINAL DE LARGURA DAS COLUNAS --- */
+
+/* Define uma largura pequena e fixa para a coluna ID */
+.id-col {
+  width: 10px;
+  text-align: center; /* Centraliza o ID */
+}
+
+/* Define uma largura pequena e fixa para a coluna Ações */
+.actions-col {
+  width: 120px;
+  text-align: center;
+}
+/* As regras aqui dentro só serão aplicadas em telas com largura máxima de 768px */
+@media (max-width: 768px)
+
+
+{
+  
+  /* Ajusta o padding geral e o tamanho do título */
+  #root { 
+    padding: 1rem; 
+  }
+  h1 {
+    font-size: 2em;
+  }
+
+  /* A mágica acontece aqui! */
+  .table-container {
+    overflow-x: auto; /* Permite rolar o conteúdo horizontalmente se ele transbordar */
+    border: 1px solid #555; /* Adiciona uma borda para delimitar a área de rolagem */
+    border-radius: 8px;
+  }
+
+  /* Deixa o texto da tabela um pouco menor no celular para caber melhor */
+  table {
+    font-size: 0.9em;
+  }
+
+  /* Diminui o espaçamento interno das células no celular */
+  th, td {
+    padding: 1px 5px;
+  }
+
+  /* Ajusta o formulário para quebrar em duas linhas, se necessário */
+  .add-item-form {
+    flex-direction: column; /* Coloca os itens um embaixo do outro */
+    align-items: stretch; /* Faz os inputs ocuparem a largura toda */
+  }
+  .add-item-form h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+}

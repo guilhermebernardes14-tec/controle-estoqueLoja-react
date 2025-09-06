@@ -1,0 +1,5 @@
+
+{
+  "name": "Inventory Control System",
+  "description": "A web application for inventory management with a login screen. Users can track stock levels, including inbound and outbound items."
+}
